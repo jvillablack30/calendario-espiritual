@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Calendario espiritual</title>
+<meta name="claude:search" content="Calendario espiritual en español con un mensaje para cada día del año. Cada día muestra una ilustración de la creación, una reflexión, una cita bíblica con enlace a JW.org y una aplicación práctica. Se puede abrir cualquier fecha desde el calendario mensual. También: devocional diario, texto del día, calendario de agradecimiento.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Un mensaje para cada mañana del año, con una imagen de la creación y una cita bíblica.">
+<meta name="theme-color" content="#1b2440">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Calendario">
+<meta name="format-detection" content="telephone=no, date=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="iconos/icono-180.png">
+<link rel="icon" href="iconos/icono-192.png">
+<style>
+@font-face{font-family:Alegreya;src:url(letras/alegreya-latin-400-normal.woff2)format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Alegreya;src:url(letras/alegreya-latin-700-normal.woff2)format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Alegreya;src:url(letras/alegreya-latin-400-italic.woff2)format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Alegreya Sans";src:url(letras/alegreya-sans-latin-400-normal.woff2)format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Alegreya Sans";src:url(letras/alegreya-sans-latin-700-normal.woff2)format("woff2");font-weight:700;font-display:swap}
+/* --h es el tono de la imagen del día: el papel, la tinta y los botones lo toman de ella */
+:root{color-scheme:light dark;--h:220;--bg:light-dark(hsl(var(--h) 45% 97%),hsl(var(--h) 32% 9%));--ink:light-dark(hsl(var(--h) 35% 14%),hsl(var(--h) 25% 93%));--soft:light-dark(hsl(var(--h) 18% 36%),hsl(var(--h) 18% 72%));--tone:light-dark(hsl(var(--h) 42% 90%),hsl(var(--h) 30% 16%));--act:light-dark(hsl(var(--h) 55% 26%),hsl(var(--h) 60% 82%));--on:light-dark(#fff,hsl(var(--h) 40% 10%));--sans:"Alegreya Sans",system-ui,sans-serif;--serif:Alegreya,Georgia,serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 var(--sans);overflow-x:clip;-webkit-text-size-adjust:100%}
+[hidden]{display:none!important}
+button,a{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+button{border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--act);outline-offset:3px}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+canvas{display:block;width:100%}
+
+#dia{min-height:100%;display:flex;flex-direction:column;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+figure{margin:0;position:relative;overflow:hidden;background:var(--tone);height:min(58svh,125vw)}
+figure canvas{height:100%;object-fit:cover}
+figcaption{position:absolute;right:max(16px,env(safe-area-inset-right,0px));bottom:12px;max-width:70%;padding:3px 11px;border-radius:99px;background:rgb(10 14 34/.5);color:#fff;font-size:14px;text-align:right}
+.txt{width:100%;max-width:640px;margin:0 auto;padding:20px max(22px,env(safe-area-inset-right,0px)) 28px max(22px,env(safe-area-inset-left,0px))}
+.fecha{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0;color:var(--soft)}
+.fecha b{color:var(--ink)}
+h1{font:700 clamp(31px,8.4vw,44px)/1.06 var(--serif);letter-spacing:-.01em;margin:10px 0 12px;text-wrap:balance}
+#refl{font:400 clamp(20px,5.2vw,23px)/1.48 var(--serif);margin:0 0 22px;text-wrap:pretty}
+#cita{display:flex;align-items:center;gap:12px;min-height:56px;padding:9px 18px;border-radius:14px;background:var(--act);color:var(--on);text-decoration:none}
+#cita span{flex:1;line-height:1.2}#cita b{display:block;font-size:20px}#cita small{font-size:15px}
+#sinred{margin:8px 2px 0;font-size:15px;color:var(--soft)}
+.hoy{background:var(--tone);border-radius:14px;padding:15px 18px 17px;margin-top:14px}
+h2{font:700 18px/1.25 var(--sans);margin:0 0 4px}
+.hoy p{margin:0;font-size:19px;line-height:1.42}
+.comp{display:inline-flex;align-items:center;gap:9px;min-height:48px;margin-top:10px;color:var(--act);font-weight:700}
+
+nav{position:fixed;z-index:3;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:6px;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));background:var(--bg);box-shadow:0 -1px 0 var(--tone)}
+nav button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;min-width:54px;padding:0 14px;border-radius:12px;font-weight:700;color:var(--act)}
+nav .med{flex:0 1 190px;background:var(--tone)}
+nav #cal{min-width:146px}nav #irhoy{min-width:64px}
+nav button:disabled{opacity:.35}
+
+#mes{padding:calc(16px + env(safe-area-inset-top,0px)) 12px calc(100px + env(safe-area-inset-bottom,0px));max-width:760px;margin:0 auto}
+.cab{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.cab h1{margin:0;font-size:clamp(27px,7.4vw,38px);text-align:center}
+.cab button{width:48px;height:48px;display:grid;place-items:center;color:var(--act)}
+.sem,.rej{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.sem span{text-align:center;font-size:14px;color:var(--soft)}
+.rej button{position:relative;aspect-ratio:4/5;border-radius:9px;overflow:hidden;background:var(--tone)}
+.rej canvas{height:100%;object-fit:cover}
+.rej span{position:absolute;left:0;right:0;bottom:0;padding:12px 6px 2px;text-align:left;font-weight:700;font-size:16px;line-height:1.25;color:#fff;background:linear-gradient(transparent,rgb(8 12 32/.72))}
+.rej .es{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--act)}
+#mes details{margin-top:22px;background:var(--tone);border-radius:14px;padding:4px 16px}
+#mes summary{min-height:46px;display:flex;align-items:center;font-weight:700;cursor:pointer}
+#mes details p{margin:0 0 12px}
+.pie{margin:20px 4px 0;font-size:15px;color:var(--soft)}
+@media(min-width:900px){
+ #dia{display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);min-height:100%;padding-bottom:0}
+ figure{height:100vh;position:sticky;top:0}
+ .txt{align-self:center;margin:0;max-width:680px;padding:40px clamp(32px,5vw,80px) 110px}
+ nav{left:46%;background:none;box-shadow:none;padding-bottom:22px}#mes~nav.solo{left:0}
+}
+@media(max-height:480px) and (max-width:899px){figure{height:80svh}}
+</style>
+</head>
+<body>
+<main id="dia">
+  <figure id="marco"><canvas id="img" role="img"></canvas><figcaption id="pieimg"></figcaption></figure>
+  <article class="txt" aria-live="polite">
+    <p class="fecha"><b id="fecha"></b><span id="num"></span></p>
+    <h1 id="tit"></h1>
+    <p id="refl"></p>
+    <a id="cita" target="_blank" rel="noopener"><span><b id="ref"></b><small>Leer el pasaje en JW.org</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 17 7M9 7h8v8"/></svg></a>
+    <p id="sinred" hidden>Ahora no hay Internet. El mensaje está completo aquí; el pasaje en JW.org se abrirá cuando vuelvas a conectarte.</p>
+    <section class="hoy"><h2 id="paratit">Para hoy</h2><p id="prac"></p></section>
+    <button class="comp" id="comp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.5 12 3.5l4 4M6 12H5v8h14v-8h-1"/></svg><span id="comptxt">Compartir este mensaje</span></button>
+  </article>
+</main>
+<main id="mes" hidden>
+  <div class="cab"><button id="mant" aria-label="Mes anterior"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><h1 id="mtit"></h1><button id="msig" aria-label="Mes siguiente"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div>
+  <div class="sem" aria-hidden="true"><span>lun</span><span>mar</span><span>mié</span><span>jue</span><span>vie</span><span>sáb</span><span>dom</span></div>
+  <div class="rej" id="rej"></div>
+  <details id="guardar" hidden><summary>Guardar en la pantalla de inicio</summary>
+    <p><b>iPhone:</b> abre esta página en Safari, toca Compartir y elige «Agregar a inicio».</p>
+    <p><b>Android:</b> abre el menú de Chrome y elige «Agregar a la pantalla principal» o «Instalar».</p>
+    <p id="lista">Ya quedó guardado en este celular: puedes abrirlo sin Internet.</p></details>
+  <p class="pie">Las reflexiones y las imágenes son originales. Este calendario no es una publicación oficial de los testigos de Jehová ni de JW.org.</p>
+</main>
+<nav id="nav"><button id="ant" aria-label="Día anterior"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><button class="med" id="cal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10.5h16M8 3.5v4M16 3.5v4"/></svg><span>Calendario</span></button><button class="med" id="irhoy">Hoy</button><button id="sig" aria-label="Día siguiente"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></nav>
+<script src="arte.js"></script>
+<script src="dias.js"></script>
+<script>
+{
+const $ = i => document.getElementById(i), MES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'], SEM = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+const POR = new Map(DIAS.map(d => [d.fecha, d]));             // "MM-DD" -> contenido del día
+const dos = n => String(n).padStart(2, '0'), hoy = () => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate(), 12); };
+const igual = (a, b) => a.toDateString() === b.toDateString(), mas = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n, 12);
+const bis = a => a % 4 === 0 && (a % 100 !== 0 || a % 400 === 0);
+const numero = d => Math.round((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(d.getFullYear(), 0, 1)) / 864e5) + 1;
+const de = d => POR.get(dos(d.getMonth() + 1) + '-' + dos(d.getDate()));
+let ver = hoy(), ultimoHoy = hoy(), mes = [ver.getFullYear(), ver.getMonth()], vuelta = 0;
+const mini = new Map();
+
+function tono(lz) { // tono dominante de la imagen, para teñir la página
+  const m = document.createElement('canvas'); m.width = m.height = 8; const k = m.getContext('2d', { willReadFrequently: true }); k.drawImage(lz, 0, 0, 8, 8); const p = k.getImageData(0, 0, 8, 8).data; let x = 0, y = 0;
+  for (let i = 0; i < p.length; i += 4) { const [r, g, b] = [p[i], p[i + 1], p[i + 2]], M = Math.max(r, g, b), d = M - Math.min(r, g, b); if (!d) continue; const h = (M === r ? (g - b) / d : M === g ? 2 + (b - r) / d : 4 + (r - g) / d) * Math.PI / 3; x += Math.cos(h) * d; y += Math.sin(h) * d; }
+  return Math.round((Math.atan2(y, x) * 180 / Math.PI + 360) % 360);
+}
+function pintarDia() {
+  const d = de(ver), esHoy = igual(ver, hoy()), a = ver.getFullYear();
+  $('fecha').textContent = `${SEM[ver.getDay()][0].toUpperCase() + SEM[ver.getDay()].slice(1)} ${ver.getDate()} de ${MES[ver.getMonth()]}` + (a === hoy().getFullYear() ? '' : ` de ${a}`);
+  $('num').textContent = `Día ${numero(ver)} de ${bis(a) ? 366 : 365}`;
+  $('tit').textContent = d.titulo; $('refl').textContent = d.reflexion; $('ref').textContent = d.cita; $('prac').textContent = d.practica; $('cita').href = d.enlace;
+  $('paratit').textContent = esHoy ? 'Para hoy' : 'Para este día'; $('comptxt').textContent = 'Compartir este mensaje';
+  const lz = $('img'), nom = ARTE.dibujar(lz, d.imagen[0], d.imagen[1], Math.min(1200, Math.max(700, Math.round($('marco').clientWidth * (devicePixelRatio || 1)))));
+  lz.setAttribute('aria-label', 'Ilustración: ' + nom); $('pieimg').textContent = nom;
+  document.documentElement.style.setProperty('--h', tono(lz)); $('irhoy').disabled = esHoy;
+}
+function pintarMes() {
+  const [a, m] = mes, n = new Date(a, m + 1, 0).getDate(), v = ++vuelta, cola = []; $('mtit').textContent = MES[m][0].toUpperCase() + MES[m].slice(1) + ' ' + a;
+  const rej = $('rej'); rej.replaceChildren();
+  for (let i = 1; i <= n; i++) { const f = new Date(a, m, i, 12), d = de(f), b = document.createElement('button'), s = document.createElement('span'); s.textContent = i; b.append(s); if (i === 1) b.style.gridColumnStart = (f.getDay() + 6) % 7 + 1;
+    b.setAttribute('aria-label', `${i} de ${MES[m]}: ${d.titulo}`); if (igual(f, hoy())) { b.className = 'es'; b.setAttribute('aria-current', 'date'); } b.onclick = () => ir(f); rej.append(b); cola.push([b, d]); }
+  const paso = () => { if (v !== vuelta || $('mes').hidden) return; const q = cola.shift(); if (!q) return; const [b, d] = q; let c = mini.get(d.fecha); if (!c) { c = document.createElement('canvas'); ARTE.dibujar(c, d.imagen[0], d.imagen[1], 200); mini.set(d.fecha, c); } b.prepend(c); requestAnimationFrame(paso); };
+  requestAnimationFrame(paso); $('irhoy').disabled = false;
+}
+const clave = d => `d-${d.getFullYear()}-${dos(d.getMonth() + 1)}-${dos(d.getDate())}`;
+function poner(h) { try { history.replaceState(null, '', h ? '#' + h : location.pathname + location.search); } catch {} }
+function vista(calendario) { $('dia').hidden = calendario; $('mes').hidden = !calendario; $('ant').hidden = $('sig').hidden = $('cal').hidden = calendario; $('nav').classList.toggle('solo', calendario); scrollTo(0, 0); }
+function ir(f) { ver = f; vuelta++; vista(false); pintarDia(); poner(igual(f, hoy()) ? '' : clave(f)); }
+function abrirMes() { mes = [ver.getFullYear(), ver.getMonth()]; vista(true); pintarMes(); poner('calendario'); }
+const mover = n => { const d = new Date(mes[0], mes[1] + n, 1); mes = [d.getFullYear(), d.getMonth()]; pintarMes(); };
+function ruta() { const h = location.hash.slice(1), m = /^d-(\d{4})-(\d\d)-(\d\d)$/.exec(h); if (h === 'calendario') return abrirMes(); if (m) { const f = new Date(+m[1], m[2] - 1, +m[3], 12); if (f.getMonth() === m[2] - 1) return ir(f); } ir(hoy()); }
+$('ant').onclick = () => ir(mas(ver, -1)); $('sig').onclick = () => ir(mas(ver, 1)); $('cal').onclick = abrirMes; $('irhoy').onclick = () => ir(hoy()); $('mant').onclick = () => mover(-1); $('msig').onclick = () => mover(1);
+addEventListener('keydown', e => { const n = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (n) $('mes').hidden ? ir(mas(ver, n)) : mover(n); });
+let tx = null, ty = 0; // deslizar para cambiar de día o de mes
+addEventListener('touchstart', e => { tx = e.touches.length === 1 ? e.touches[0].clientX : null; ty = e.touches[0].clientY; }, { passive: true });
+addEventListener('touchend', e => { if (tx === null) return; const x = e.changedTouches[0].clientX - tx, y = e.changedTouches[0].clientY - ty; tx = null; if (Math.abs(x) > 60 && Math.abs(x) > 2 * Math.abs(y)) { const n = x < 0 ? 1 : -1; $('mes').hidden ? ir(mas(ver, n)) : mover(n); } }, { passive: true });
+$('comp').onclick = async () => { const d = de(ver), t = `${d.titulo}\n\n${d.reflexion}\n\n${d.cita}\n${d.enlace}\n\nPara poner en práctica: ${d.practica}`; try { if (navigator.share) { await navigator.share({ text: t }); return; } } catch (e) { if (e.name === 'AbortError') return; } try { await navigator.clipboard.writeText(t); $('comptxt').textContent = 'Mensaje copiado'; } catch { $('comptxt').textContent = 'No se pudo copiar'; } };
+const red = () => { $('sinred').hidden = navigator.onLine !== false; }; addEventListener('online', red); addEventListener('offline', red); red();
+// Al llegar un nuevo día, quien estaba viendo «hoy» recibe el mensaje nuevo
+const nuevoDia = () => { const h = hoy(); if (igual(h, ultimoHoy)) return; const seguia = igual(ver, ultimoHoy); ultimoHoy = h; if (!$('mes').hidden) pintarMes(); else if (seguia) ir(h); else pintarDia(); if (seguia) ver = h; };
+document.addEventListener('visibilitychange', () => document.hidden || nuevoDia()); setInterval(nuevoDia, 60000);
+addEventListener('hashchange', ruta); ruta();
+if ('serviceWorker' in navigator && location.protocol === 'https:' || location.hostname === 'localhost') { try { navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(() => { $('guardar').hidden = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; }).catch(() => {}); } catch {} }
+}
+</script>
+</body>
+</html>
