@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Calendario espiritual</title>
-<meta name="claude:search" content="Calendario espiritual en español con un mensaje para cada día del año. Cada día muestra una ilustración de la creación, una reflexión, una cita bíblica con enlace a JW.org y una aplicación práctica. Se puede abrir cualquier fecha desde el calendario mensual. También: devocional diario, texto del día, calendario de agradecimiento.">
+<meta name="claude:search" content="Calendario espiritual en español con un mensaje para cada día del año. Cada día muestra una fotografía de la creación, una reflexión, una cita bíblica con enlace a JW.org y una aplicación práctica. Se puede abrir cualquier fecha desde el calendario mensual. También: devocional diario, texto del día, calendario de agradecimiento.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Un mensaje para cada mañana del año, con una imagen de la creación y una cita bíblica.">
 <meta name="theme-color" content="#1b2440">
@@ -32,12 +32,12 @@ button,a{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
 button{border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
 :focus-visible{outline:3px solid var(--act);outline-offset:3px}
 svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
-canvas{display:block;width:100%}
 
 #dia{min-height:100%;display:flex;flex-direction:column;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
-figure{margin:0;position:relative;overflow:hidden;background:var(--tone);height:min(58svh,125vw)}
-figure canvas{height:100%;object-fit:cover}
-figcaption{position:absolute;right:max(16px,env(safe-area-inset-right,0px));bottom:12px;max-width:70%;padding:3px 11px;border-radius:99px;background:rgb(10 14 34/.5);color:#fff;font-size:14px;text-align:right}
+figure{margin:0;position:relative;overflow:hidden;background:var(--tone);height:min(58svh,106vw)}
+figure img{display:block;width:100%;height:100%;object-fit:cover}
+figure img.no{visibility:hidden}
+figcaption{position:absolute;right:max(16px,env(safe-area-inset-right,0px));bottom:12px;max-width:80%;padding:3px 11px;border-radius:99px;background:rgb(10 14 34/.5);color:#fff;font-size:14px;text-align:right}
 .txt{width:100%;max-width:640px;margin:0 auto;padding:20px max(22px,env(safe-area-inset-right,0px)) 28px max(22px,env(safe-area-inset-left,0px))}
 .fecha{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0;color:var(--soft)}
 .fecha b{color:var(--ink)}
@@ -63,13 +63,14 @@ nav button:disabled{opacity:.35}
 .cab button{width:48px;height:48px;display:grid;place-items:center;color:var(--act)}
 .sem,.rej{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
 .sem span{text-align:center;font-size:14px;color:var(--soft)}
-.rej button{position:relative;aspect-ratio:4/5;border-radius:9px;overflow:hidden;background:var(--tone)}
-.rej canvas{height:100%;object-fit:cover}
+.rej button{position:relative;aspect-ratio:4/5;border-radius:9px;overflow:hidden;background:var(--tone) 0 0/100% 3100%}
 .rej span{position:absolute;left:0;right:0;bottom:0;padding:12px 6px 2px;text-align:left;font-weight:700;font-size:16px;line-height:1.25;color:#fff;background:linear-gradient(transparent,rgb(8 12 32/.72))}
 .rej .es{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--act)}
 #mes details{margin-top:22px;background:var(--tone);border-radius:14px;padding:4px 16px}
 #mes summary{min-height:46px;display:flex;align-items:center;font-weight:700;cursor:pointer}
 #mes details p{margin:0 0 12px}
+.foto{margin:14px 2px 0;font-size:15px;color:var(--soft);overflow-wrap:anywhere}
+.foto a,.pie a{text-underline-offset:3px}
 .pie{margin:20px 4px 0;font-size:15px;color:var(--soft)}
 @media(min-width:900px){
  #dia{display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);min-height:100%;padding-bottom:0}
@@ -82,7 +83,7 @@ nav button:disabled{opacity:.35}
 </head>
 <body>
 <main id="dia">
-  <figure id="marco"><canvas id="img" role="img"></canvas><figcaption id="pieimg"></figcaption></figure>
+  <figure id="marco"><img id="img" alt=""><figcaption id="pieimg"></figcaption></figure>
   <article class="txt" aria-live="polite">
     <p class="fecha"><b id="fecha"></b><span id="num"></span></p>
     <h1 id="tit"></h1>
@@ -91,6 +92,7 @@ nav button:disabled{opacity:.35}
     <p id="sinred" hidden>Ahora no hay Internet. El mensaje está completo aquí; el pasaje en JW.org se abrirá cuando vuelvas a conectarte.</p>
     <section class="hoy"><h2 id="paratit">Para hoy</h2><p id="prac"></p></section>
     <button class="comp" id="comp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.5 12 3.5l4 4M6 12H5v8h14v-8h-1"/></svg><span id="comptxt">Compartir este mensaje</span></button>
+    <p class="foto">Foto: <a id="autor" target="_blank" rel="noopener"></a>, <a href="https://creativecommons.org/licenses/by/2.0/deed.es" target="_blank" rel="noopener">CC BY 2.0</a>, recortada.</p>
   </article>
 </main>
 <main id="mes" hidden>
@@ -100,11 +102,11 @@ nav button:disabled{opacity:.35}
   <details id="guardar" hidden><summary>Guardar en la pantalla de inicio</summary>
     <p><b>iPhone:</b> abre esta página en Safari, toca Compartir y elige «Agregar a inicio».</p>
     <p><b>Android:</b> abre el menú de Chrome y elige «Agregar a la pantalla principal» o «Instalar».</p>
-    <p id="lista">Ya quedó guardado en este celular: puedes abrirlo sin Internet.</p></details>
-  <p class="pie">Las reflexiones y las imágenes son originales. Este calendario no es una publicación oficial de los testigos de Jehová ni de JW.org.</p>
+    </details>
+  <p class="pie" id="lista" hidden role="status"></p>
+  <p class="pie">Las reflexiones son originales. Las fotos son de sus autores: <a href="creditos.html">ver los créditos</a>. Este calendario no es una publicación oficial de los testigos de Jehová ni de JW.org.</p>
 </main>
 <nav id="nav"><button id="ant" aria-label="Día anterior"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><button class="med" id="cal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10.5h16M8 3.5v4M16 3.5v4"/></svg><span>Calendario</span></button><button class="med" id="irhoy">Hoy</button><button id="sig" aria-label="Día siguiente"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></nav>
-<script src="arte.js"></script>
 <script src="dias.js"></script>
 <script>
 {
@@ -115,38 +117,30 @@ const igual = (a, b) => a.toDateString() === b.toDateString(), mas = (d, n) => n
 const bis = a => a % 4 === 0 && (a % 100 !== 0 || a % 400 === 0);
 const numero = d => Math.round((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(d.getFullYear(), 0, 1)) / 864e5) + 1;
 const de = d => POR.get(dos(d.getMonth() + 1) + '-' + dos(d.getDate()));
-let ver = hoy(), ultimoHoy = hoy(), mes = [ver.getFullYear(), ver.getMonth()], vuelta = 0;
-const mini = new Map();
-
-function tono(lz) { // tono dominante de la imagen, para teñir la página
-  const m = document.createElement('canvas'); m.width = m.height = 8; const k = m.getContext('2d', { willReadFrequently: true }); k.drawImage(lz, 0, 0, 8, 8); const p = k.getImageData(0, 0, 8, 8).data; let x = 0, y = 0;
-  for (let i = 0; i < p.length; i += 4) { const [r, g, b] = [p[i], p[i + 1], p[i + 2]], M = Math.max(r, g, b), d = M - Math.min(r, g, b); if (!d) continue; const h = (M === r ? (g - b) / d : M === g ? 2 + (b - r) / d : 4 + (r - g) / d) * Math.PI / 3; x += Math.cos(h) * d; y += Math.sin(h) * d; }
-  return Math.round((Math.atan2(y, x) * 180 / Math.PI + 360) % 360);
-}
+let ver = hoy(), ultimoHoy = hoy(), mes = [ver.getFullYear(), ver.getMonth()];
 function pintarDia() {
   const d = de(ver), esHoy = igual(ver, hoy()), a = ver.getFullYear();
   $('fecha').textContent = `${SEM[ver.getDay()][0].toUpperCase() + SEM[ver.getDay()].slice(1)} ${ver.getDate()} de ${MES[ver.getMonth()]}` + (a === hoy().getFullYear() ? '' : ` de ${a}`);
   $('num').textContent = `Día ${numero(ver)} de ${bis(a) ? 366 : 365}`;
   $('tit').textContent = d.titulo; $('refl').textContent = d.reflexion; $('ref').textContent = d.cita; $('prac').textContent = d.practica; $('cita').href = d.enlace;
   $('paratit').textContent = esHoy ? 'Para hoy' : 'Para este día'; $('comptxt').textContent = 'Compartir este mensaje';
-  const lz = $('img'), nom = ARTE.dibujar(lz, d.imagen[0], d.imagen[1], Math.min(1200, Math.max(700, Math.round($('marco').clientWidth * (devicePixelRatio || 1)))));
-  lz.setAttribute('aria-label', 'Ilustración: ' + nom); $('pieimg').textContent = nom;
-  document.documentElement.style.setProperty('--h', tono(lz)); $('irhoy').disabled = esHoy;
+  const f = d.foto, im = $('img'); im.classList.remove('no'); im.src = `fotos/${d.fecha}.webp`; im.alt = 'Fotografía: ' + f.pie; $('pieimg').textContent = f.pie;
+  $('autor').textContent = f.autor; $('autor').href = f.enlace; document.documentElement.style.setProperty('--h', f.tono); $('irhoy').disabled = esHoy;
 }
 function pintarMes() {
-  const [a, m] = mes, n = new Date(a, m + 1, 0).getDate(), v = ++vuelta, cola = []; $('mtit').textContent = MES[m][0].toUpperCase() + MES[m].slice(1) + ' ' + a;
+  const [a, m] = mes, n = new Date(a, m + 1, 0).getDate(); $('mtit').textContent = MES[m][0].toUpperCase() + MES[m].slice(1) + ' ' + a;
   const rej = $('rej'); rej.replaceChildren();
   for (let i = 1; i <= n; i++) { const f = new Date(a, m, i, 12), d = de(f), b = document.createElement('button'), s = document.createElement('span'); s.textContent = i; b.append(s); if (i === 1) b.style.gridColumnStart = (f.getDay() + 6) % 7 + 1;
-    b.setAttribute('aria-label', `${i} de ${MES[m]}: ${d.titulo}`); if (igual(f, hoy())) { b.className = 'es'; b.setAttribute('aria-current', 'date'); } b.onclick = () => ir(f); rej.append(b); cola.push([b, d]); }
-  const paso = () => { if (v !== vuelta || $('mes').hidden) return; const q = cola.shift(); if (!q) return; const [b, d] = q; let c = mini.get(d.fecha); if (!c) { c = document.createElement('canvas'); ARTE.dibujar(c, d.imagen[0], d.imagen[1], 200); mini.set(d.fecha, c); } b.prepend(c); requestAnimationFrame(paso); };
-  requestAnimationFrame(paso); $('irhoy').disabled = false;
+    b.setAttribute('aria-label', `${i} de ${MES[m]}: ${d.titulo}`); if (igual(f, hoy())) { b.className = 'es'; b.setAttribute('aria-current', 'date'); } b.onclick = () => ir(f); b.style.backgroundImage = `url(fotos/mes-${dos(m + 1)}.webp)`; b.style.backgroundPositionY = (i - 1) / 30 * 100 + '%'; rej.append(b); }
+  $('irhoy').disabled = false;
 }
 const clave = d => `d-${d.getFullYear()}-${dos(d.getMonth() + 1)}-${dos(d.getDate())}`;
 function poner(h) { try { history.replaceState(null, '', h ? '#' + h : location.pathname + location.search); } catch {} }
 function vista(calendario) { $('dia').hidden = calendario; $('mes').hidden = !calendario; $('ant').hidden = $('sig').hidden = $('cal').hidden = calendario; $('nav').classList.toggle('solo', calendario); scrollTo(0, 0); }
-function ir(f) { ver = f; vuelta++; vista(false); pintarDia(); poner(igual(f, hoy()) ? '' : clave(f)); }
+function ir(f) { ver = f; vista(false); pintarDia(); poner(igual(f, hoy()) ? '' : clave(f)); }
 function abrirMes() { mes = [ver.getFullYear(), ver.getMonth()]; vista(true); pintarMes(); poner('calendario'); }
 const mover = n => { const d = new Date(mes[0], mes[1] + n, 1); mes = [d.getFullYear(), d.getMonth()]; pintarMes(); };
+$('img').onerror = () => { $('img').classList.add('no'); $('pieimg').textContent = 'La foto se verá cuando haya Internet'; };
 function ruta() { const h = location.hash.slice(1), m = /^d-(\d{4})-(\d\d)-(\d\d)$/.exec(h); if (h === 'calendario') return abrirMes(); if (m) { const f = new Date(+m[1], m[2] - 1, +m[3], 12); if (f.getMonth() === m[2] - 1) return ir(f); } ir(hoy()); }
 $('ant').onclick = () => ir(mas(ver, -1)); $('sig').onclick = () => ir(mas(ver, 1)); $('cal').onclick = abrirMes; $('irhoy').onclick = () => ir(hoy()); $('mant').onclick = () => mover(-1); $('msig').onclick = () => mover(1);
 addEventListener('keydown', e => { const n = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (n) $('mes').hidden ? ir(mas(ver, n)) : mover(n); });
@@ -159,7 +153,18 @@ const red = () => { $('sinred').hidden = navigator.onLine !== false; }; addEvent
 const nuevoDia = () => { const h = hoy(); if (igual(h, ultimoHoy)) return; const seguia = igual(ver, ultimoHoy); ultimoHoy = h; if (!$('mes').hidden) pintarMes(); else if (seguia) ir(h); else pintarDia(); if (seguia) ver = h; };
 document.addEventListener('visibilitychange', () => document.hidden || nuevoDia()); setInterval(nuevoDia, 60000);
 addEventListener('hashchange', ruta); ruta();
-if ('serviceWorker' in navigator && location.protocol === 'https:' || location.hostname === 'localhost') { try { navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(() => { $('guardar').hidden = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; }).catch(() => {}); } catch {} }
+// Guarda las 366 fotos en el teléfono, empezando por la de hoy. Si se interrumpe, sigue la próxima vez que se abra.
+async function guardarFotos() {
+  const c = await caches.open('fotos-1'), ya = new Set((await c.keys()).map(q => new URL(q.url).pathname.split('/').pop())), n = DIAS.indexOf(de(hoy()));
+  const falta = [...DIAS.slice(n), ...DIAS.slice(0, n)].map(d => d.fecha + '.webp').filter(f => !ya.has(f)); let k = DIAS.length - falta.length;
+  const decir = () => { $('lista').hidden = false; $('lista').textContent = k === DIAS.length ? 'Todo el calendario quedó guardado en este celular: puedes abrirlo sin Internet.' : `Guardando las fotos para verlas sin Internet: ${k} de ${DIAS.length}. Mantén el calendario abierto un momento.`; }; decir();
+  if (falta.length && navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+  const turno = async () => { for (let f; (f = falta.shift());) { await c.add('fotos/' + f); k++; decir(); } };
+  await Promise.all([turno(), turno(), turno(), turno()]);
+}
+let guardando = false;
+const guardar = () => { if (guardando || navigator.onLine === false) return; guardando = true; guardarFotos().catch(() => {}).finally(() => { guardando = false; }); };
+if ('serviceWorker' in navigator && location.protocol === 'https:' || location.hostname === 'localhost') { try { navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(() => { $('guardar').hidden = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; guardar(); addEventListener('online', guardar); document.addEventListener('visibilitychange', () => document.hidden || guardar()); }).catch(() => {}); } catch {} }
 }
 </script>
 </body>
